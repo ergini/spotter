@@ -44,8 +44,9 @@ export function stateLine(s) {
  * Whether the answer panel is open. A "Listening" line never opens it on
  * its own while voice is on, to avoid a second copy of the live state.
  */
-export function answerOpen({ approval, text, listeningMessage, voice, identityShown }) {
+// stepText is what the step panel already says, so it never shows twice.
+export function answerOpen({ approval, text, listeningMessage, voice, identityShown, stepText = "" }) {
   if (approval) return false;
-  if (!text) return false;
+  if (!text || text === stepText) return false;
   return !(listeningMessage && voice && identityShown);
 }

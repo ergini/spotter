@@ -49,9 +49,6 @@
       "hardenedRuntime": true,
       "entitlements": "packaging/entitlements.mac.plist",
       "entitlementsInherit": "packaging/entitlements.mac.plist",
-      "dmg": {
-        "sign": false
-      },
       "artifactName": "Spotter-mac-${arch}.${ext}",
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Spotter listens while voice control is active."
@@ -59,7 +56,6 @@
       "files": [
         "app/**",
         "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-win32-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
@@ -102,7 +98,6 @@
         "app/**",
         "assets/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/koffi/**",
         "!node_modules/@koromix/**"
       ],
@@ -110,6 +105,9 @@
         "packaging/omarchy/spotter.lua",
         "assets/icon.png"
       ]
+    },
+    "dmg": {
+      "sign": false
     }
   },
   "devDependencies": {

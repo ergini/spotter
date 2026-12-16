@@ -1,10 +1,11 @@
-const compact = { width: 360, height: 62 };
+// The bar and its panels share one width, the one the interface is drawn for.
+const compact = { width: 560, height: 62 };
 
 // Keep the bar's top center as its anchor. A panel that grows near a
 // display edge may have to shift, but closing it should undo that shift.
 // Dragging either size establishes a new anchor on the current display.
 class BarBounds {
-  fit(screen, current, height = current.height, settings = false) {
+  fit(screen, current, height = current.height) {
     const { bounds, workArea } = screen.getDisplayMatching(current);
     // Electron can return a display even when the bar's screen is gone.
     if (
@@ -13,17 +14,12 @@ class BarBounds {
       current.x >= bounds.x + bounds.width ||
       current.y >= bounds.y + bounds.height
     )
-      return this.place(
-        screen.getPrimaryDisplay().workArea,
-        null,
-        height,
-        settings,
-      );
-    return this.place(workArea, current, height, settings);
+      return this.place(screen.getPrimaryDisplay().workArea, null, height);
+    return this.place(workArea, current, height);
   }
 
-  place(area, current, height, settings = false) {
-    const width = Math.min(area.width, settings ? 480 : compact.width);
+  place(area, current, height) {
+    const width = Math.min(area.width, compact.width);
     height = Math.min(
       area.height,
       670,

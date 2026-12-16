@@ -156,6 +156,12 @@ app
       "show",
     );
     await shot(bar, "bar-show-me.png");
+    // Nothing may be cut off: the window is as wide as the interface.
+    const fits = `[...document.querySelectorAll("button, input")].every((e) => {
+      const box = e.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth;
+    })`;
+    assert(await run(fits), "The bar is wider than its window");
     console.log("Dial has three positions and starts on Show me");
 
     // Settings open and close with their visible buttons.
@@ -228,6 +234,14 @@ app
     await wait(400);
     await shot(overlay, "overlay-ring.png");
     await shot(bar, "bar-step.png");
+    assert(await run(fits), "The step is wider than its window");
+    assert.equal(
+      await run(
+        `document.body.innerText.split(${JSON.stringify(instruction)}).length - 1`,
+      ),
+      1,
+      "The step is written more than once",
+    );
     console.log("Asked a question, and the ring landed on the button");
 
     await click("Next");

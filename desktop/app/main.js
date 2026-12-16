@@ -432,10 +432,9 @@ setupHandler("testScreen", async () => {
   return true;
 });
 const layout = new BarBounds();
-let showingSettings = false;
 function position(height) {
   const bounds = bar.getBounds();
-  const next = layout.fit(screen, bounds, height, showingSettings);
+  const next = layout.fit(screen, bounds, height);
   if (Object.keys(next).some((key) => next[key] !== bounds[key]))
     bar.setBounds(next);
 }
@@ -1246,7 +1245,6 @@ ipcMain.on("resize", (event, height, settings) => {
     typeof settings !== "boolean"
   )
     return;
-  showingSettings = settings;
   position(height);
 });
 ipcMain.on("stop", (event) => {

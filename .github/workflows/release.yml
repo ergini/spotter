@@ -97,6 +97,15 @@ jobs:
             codesign --verify --deep --strict --verbose=2 "${{ matrix.app }}"
             codesign -dv "${{ matrix.app }}" 2>&1 | grep -q 'Signature=adhoc'
           fi
+      - name: Open the packaged app
+        working-directory: desktop
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a node scripts/open-packaged.js
+          else
+            node scripts/open-packaged.js
+          fi
       - name: Upload the packaged files
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

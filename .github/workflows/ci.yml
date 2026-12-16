@@ -84,3 +84,12 @@ jobs:
       - name: Package the application without publishing
         working-directory: desktop
         run: npm run pack -- --publish never
+      - name: Open the packaged app
+        working-directory: desktop
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run -a node scripts/open-packaged.js
+          else
+            node scripts/open-packaged.js
+          fi

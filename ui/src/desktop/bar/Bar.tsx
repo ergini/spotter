@@ -183,7 +183,7 @@ export function Bar() {
     : voice.voice || busy
       ? stateLine({ voice: voice.voice, sharing: liveSharing, busy, working: t("Working"), listening: language?.status?.listening ?? t("Listening") })
       : modeLines[mode];
-  const showAnswer = answerOpen({ approval, text: answer, listeningMessage: listening, voice: voice.voice, identityShown: !panelOpen });
+  const showAnswer = answerOpen({ approval, text: answer, listeningMessage: listening, voice: voice.voice, identityShown: !panelOpen, stepText: view2?.text });
 
   return (
     <div ref={wrapRef} className="w-[560px] p-2" dir="auto">
@@ -405,7 +405,7 @@ function GuideOffer({ guide, onDismiss }: { guide: GuideData; onDismiss: () => v
             <button type="button" className="inline-flex items-center gap-1.5 text-[13.5px] text-foreground hover:underline underline-offset-4" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
               <Bookmark className="size-4" /> {t("Save as guide")}
             </button>
-            <span className="text-[12px] text-muted-foreground">{t("{n} steps", { n: guide.steps })}</span>
+            <span className="text-[12px] text-muted-foreground">{guide.steps === 1 ? t("1 step") : t("{n} steps", { n: guide.steps })}</span>
           </>
         )}
         <button type="button" aria-label={t("Dismiss")} title={t("Dismiss")} onClick={onDismiss} className="ms-auto grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground">

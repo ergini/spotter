@@ -80,6 +80,8 @@ test("bar state: go button, state line, answer panel and placeholder", () => {
   assert.equal(answerOpen({ approval: true, text: "x", listeningMessage: false, voice: false, identityShown: false }), false);
   assert.equal(answerOpen({ approval: false, text: "", listeningMessage: false, voice: false, identityShown: false }), false);
   assert.equal(answerOpen({ approval: false, text: "Listening", listeningMessage: true, voice: true, identityShown: true }), false);
+  assert.equal(answerOpen({ approval: false, text: "Click Save", listeningMessage: false, voice: false, identityShown: true, stepText: "Click Save" }), false);
+  assert.equal(answerOpen({ approval: false, text: "Done", listeningMessage: false, voice: false, identityShown: true, stepText: "Click Save" }), true);
   assert.equal(placeholderFor("", "What do you need?"), "What do you need?");
   assert.equal(placeholderFor("scroll", "What do you need?"), "scroll");
 });
