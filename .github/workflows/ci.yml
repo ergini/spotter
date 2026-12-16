@@ -93,6 +93,10 @@ jobs:
           else
             node scripts/open-packaged.js
           fi
+      - name: Point at the installer compiler itself
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        run: node scripts/nsis-dir.js
       - name: Build the file people download
         if: runner.os != 'macOS'
         working-directory: desktop

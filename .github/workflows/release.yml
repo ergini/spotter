@@ -79,6 +79,10 @@ jobs:
       - name: Run the desktop tests
         working-directory: desktop
         run: npm run check
+      - name: Point at the installer compiler itself
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        run: node scripts/nsis-dir.js
       - name: Package
         working-directory: desktop
         shell: bash
