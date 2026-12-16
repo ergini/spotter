@@ -1,0 +1,95 @@
+@import "../styles/spotter.css";
+/* Tailwind scans the desktop windows and the coss components they use. */
+@source "../";
+@source "../../desktop";
+
+/* Desktop windows only. spotter.css holds the tokens; this file holds the
+   window rules. Plain rules here beat the @layer base body styles. */
+
+html,
+body {
+  background: transparent;
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  height: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The bar and the overlay are transparent windows. Only the card is drawn. */
+.drag {
+  -webkit-app-region: drag;
+}
+
+.no-drag,
+button,
+input,
+select,
+textarea,
+summary,
+a {
+  -webkit-app-region: no-drag;
+}
+
+input,
+textarea,
+select,
+[contenteditable] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--flare);
+  color: var(--flare-ink);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+
+/* The ring settles into place: fast, then still. */
+@keyframes spot-arrive {
+  from {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* Spotter's own look: pine, mist and one flare. The flare belongs to the ring
+   and to the one thing to press next. Nothing else on a screen is orange. */
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("../../../brand/fonts/mona-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --pine-950: #0b1f1a;
+  --pine-900: #12302a;
+  --pine-800: #1a4339;
+  --pine-700: #245a4c;
+  --mist-50: #f1f8f4;
+  --mist-100: #e0eee6;
+  --mist-200: #cbe1d6;
+  --mist-300: #aecdbf;
+  --flare: #ff5a1f;
+  --flare-ink: #240c02;
+
+  --background: var(--mist-100);
+  --foreground: #0f2822;
+  --card: var(--mist-50);
+  --card-foreground: var(--foreground);
+  --popover: var(--mist-50);
+  --popover-foreground: var(--foreground);
+  --primary: var(--pine-900);
+  --primary-foreground: #eaf5ef;
+  --secondary: rgb(15 40 34 / 0.06);
+  --secondary-foreground: var(--foreground);
+  --muted: rgb(15 40 34 / 0.06);
+  --muted-foreground: #47655b;
+  --accent: rgb(15 40 34 / 0.07);
+  --accent-foreground: var(--foreground);
+  --border: rgb(15 40 34 / 0.13);
+  --input: rgb(15 40 34 / 0.18);
+  --ring: var(--pine-700);
+  --destructive: #c8321b;
+  --destructive-foreground: #a32512;
+  --info: #2a6f8f;
+  --info-foreground: #1f566f;
+  --success: #24805b;
+  --success-foreground: #1a6346;
+  --warning: #b0700b;
+  --warning-foreground: #835205;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: var(--pine-900);
+  --foreground: #e7f3ed;
+  --card: var(--pine-800);
+  --card-foreground: var(--foreground);
+  --popover: #163a32;
+  --popover-foreground: var(--foreground);
+  --primary: var(--mist-100);
+  --primary-foreground: var(--pine-950);
+  --secondary: rgb(224 238 230 / 0.09);
+  --secondary-foreground: var(--foreground);
+  --muted: rgb(224 238 230 / 0.08);
+  --muted-foreground: #a3c2b5;
+  --accent: rgb(224 238 230 / 0.1);
+  --accent-foreground: var(--foreground);
+  --border: rgb(224 238 230 / 0.14);
+  --input: rgb(224 238 230 / 0.2);
+  --ring: var(--mist-300);
+  --destructive: #ff7a62;
+  --destructive-foreground: #ff9c89;
+  --info: #7cc0de;
+  --info-foreground: #a3d5eb;
+  --success: #6fd0a4;
+  --success-foreground: #96e0be;
+  --warning: #f0b04a;
+  --warning-foreground: #f6c87d;
+}
+
+@theme inline {
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-pine-950: var(--pine-950);
+  --color-pine-900: var(--pine-900);
+  --color-pine-800: var(--pine-800);
+  --color-pine-700: var(--pine-700);
+  --color-mist-50: var(--mist-50);
+  --color-mist-100: var(--mist-100);
+  --color-mist-200: var(--mist-200);
+  --color-mist-300: var(--mist-300);
+  --color-flare: var(--flare);
+  --color-flare-ink: var(--flare-ink);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-weight: 440;
+    letter-spacing: -0.006em;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--flare); color: var(--flare-ink); }
+}
+
+/* The ring. The same one in the browser, on the real screen and in a guide. */
+@utility spot-ring {
+  border: 3px solid var(--flare);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85), inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 10px 30px rgb(255 90 31 / 0.28);
+}
+@utility press-next {
+  background: var(--flare);
+  color: var(--flare-ink);
+}

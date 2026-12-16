@@ -1,0 +1,165 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build, for example v0.1.0. The draft release uses this tag.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # No signing certificates exist yet. Keep electron-builder from looking for
+  # any in the runner's keychain or environment.
+  CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+jobs:
+  build:
+    name: Build · ${{ matrix.name }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mac-arm64
+            os: macos-latest
+            command: npx electron-builder --mac zip dmg --arm64 --publish never
+            files: Spotter-mac-arm64.dmg Spotter-mac-arm64.zip
+            app: dist/mac-arm64/Spotter.app
+          - name: mac-x64
+            os: macos-15-intel
+            command: npx electron-builder --mac zip dmg --x64 --publish never
+            files: Spotter-mac-x64.dmg Spotter-mac-x64.zip
+            app: dist/mac/Spotter.app
+          - name: win-x64
+            os: windows-latest
+            command: npx electron-builder --win nsis zip --x64 --publish never
+            files: Spotter-win-x64-setup.exe Spotter-win-x64.zip
+          - name: linux-x64
+            os: ubuntu-22.04
+            command: npx electron-builder --linux AppImage tar.gz --x64 --publish never
+            files: Spotter-linux-x64.AppImage Spotter-linux-x64.tar.gz
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            ui/package-lock.json
+            desktop/package-lock.json
+      - name: Check the desktop lockfile before installing anything
+        working-directory: desktop
+        run: node scripts/check-lockfile.js
+      - name: Install interface dependencies without install scripts
+        working-directory: ui
+        run: npm ci --ignore-scripts
+      - name: Install desktop dependencies without install scripts
+        working-directory: desktop
+        run: npm ci --ignore-scripts
+      - name: Download the Electron binary
+        working-directory: desktop
+        run: node node_modules/electron/install.js
+      - name: Build the interface into the desktop app
+        working-directory: ui
+        run: npm run build:desktop
+      - name: Run the desktop tests
+        working-directory: desktop
+        run: npm run check
+      - name: Package
+        working-directory: desktop
+        shell: bash
+        run: ${{ matrix.command }}
+      - name: Check the packaged files and their signature
+        working-directory: desktop
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in ${{ matrix.files }}; do
+            test -s "dist/$file"
+          done
+          if [ -n "${{ matrix.app || '' }}" ]; then
+            # An unsigned arm64 app does not start, so the ad-hoc signature
+            # must be present and valid before anyone downloads it.
+            codesign --verify --deep --strict --verbose=2 "${{ matrix.app }}"
+            codesign -dv "${{ matrix.app }}" 2>&1 | grep -q 'Signature=adhoc'
+          fi
+      - name: Upload the packaged files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.name }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            desktop/dist/Spotter-*.dmg
+            desktop/dist/Spotter-*.zip
+            desktop/dist/Spotter-*.exe
+            desktop/dist/Spotter-*.AppImage
+            desktop/dist/Spotter-*.tar.gz
+
+  draft:
+    name: Draft release
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    # Only this job may write to the repository: it creates a draft release.
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the tag matches the package version
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version=$(node -p 'require("./desktop/package.json").version')
+          test "$TAG" = "v$version"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+          pattern: "*-*"
+      - name: Write SHA256SUMS
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          ls -la
+          sha256sum Spotter-* > SHA256SUMS
+          cat SHA256SUMS
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/Spotter-*
+      - name: Create a draft release
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          printf "%s\n" \
+            "Draft. Not published yet." \
+            "" \
+            "The Mac and Windows files are not signed yet. The README explains how to open them." \
+            > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --draft \
+            --title "Spotter $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            Spotter-* SHA256SUMS

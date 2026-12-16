@@ -1,0 +1,6 @@
+/* The browser version's stylesheet. The theme is shared with the desktop app. */
+@import "../styles/spotter.css";
+
+/* Tailwind reads the browser version's own files and the coss components. */
+@source "./";
+@source "../ui";

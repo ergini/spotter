@@ -1,75 +1,120 @@
 # Spotter
 
-**Stuck on a screen? It points at the next thing to click.**
+**Stuck in an app? Spotter rings the next thing to press, and you press it.**
 
-Share a window, say what you want to do, and follow the ring. OpenAI's Skydive clicks for you. Spotter shows you where, and you keep the mouse.
+![The Spotter window next to a rung button on screen](docs/app.png)
 
-![Asked how to see older versions of a Wikipedia article, Spotter rings the View history tab](docs/example.png)
+Spotter is a free desktop helper for Mac, Windows and Linux. You say what you want in plain words, and a dial decides how much it does for you. It stays on top of your other windows, so you don't have to keep switching back to it.
 
-**[Open Spotter](https://ergini.github.io/spotter/)** or [click through the example](https://ergini.github.io/spotter/#example), which needs no key and sends nothing.
+Not affiliated with OpenAI. Spotter is not Skydive, and it works with more than one AI.
 
-It's a web page. Nothing to install, so it doesn't care whether you're on Windows, Mac or Linux. You need Chrome or Edge on a computer.
+## Download
 
-## How it goes
+Stable links, so they never change. Each one goes to the newest release.
 
-1. Share one window.
-2. Ask, like "how do I add a 19% VAT rate here?"
-3. You get one sentence and a ring around the one thing to press.
-4. Press it yourself, then Next. Or turn on **Follow along** and it looks again once your screen settles.
+| System | File |
+| --- | --- |
+| Mac, Apple silicon | [Spotter-mac-arm64.dmg](https://github.com/ergini/spotter/releases/latest/download/Spotter-mac-arm64.dmg) |
+| Mac, Intel | [Spotter-mac-x64.dmg](https://github.com/ergini/spotter/releases/latest/download/Spotter-mac-x64.dmg) |
+| Windows, 64-bit | [Spotter-win-x64-setup.exe](https://github.com/ergini/spotter/releases/latest/download/Spotter-win-x64-setup.exe) |
+| Linux, 64-bit | [Spotter-linux-x64.AppImage](https://github.com/ergini/spotter/releases/latest/download/Spotter-linux-x64.AppImage) |
 
-**Keep on top** opens a small window that stays above your other apps, so you don't have to switch back and forth.
+There are also ZIP and tar.gz versions of each, and [SHA256SUMS](https://github.com/ergini/spotter/releases/latest/download/SHA256SUMS) to check your download. All files are on the [releases page](https://github.com/ergini/spotter/releases).
 
-## You bring the AI
+**The Mac and Windows files are not signed yet.** Your system will warn you the first time. These are the steps.
 
-| | What you need |
-|---|---|
-| Gemini | A key from Google. There's a free tier |
-| Claude | An Anthropic API key |
-| OpenAI | An OpenAI API key. A ChatGPT plan isn't one |
-| OpenRouter | One click to connect, or a key |
-| Ollama | Nothing. It runs on your computer |
+**Mac.** Open the `.dmg` and drag Spotter into Applications. Then try to open it once. macOS blocks it the first time. Open **System Settings**, go to **Privacy & Security**, scroll to **Security**, and click **Open Anyway**. It stays available for about an hour after that first try. Enter your login password and click **OK**. Apple's own steps are on [its help page for opening an app from an unknown developer](https://support.apple.com/guide/mac-help/mh40616/mac).
 
-For Ollama, start it with `OLLAMA_ORIGINS=https://ergini.github.io` and pull a model that can see, such as `qwen3-vl`.
+**Windows.** Run the setup file. When Microsoft Defender SmartScreen says **Windows protected your PC**, click **More info**, then **Run anyway**. You only need to do this once for that file. Microsoft describes the warning on its [SmartScreen page](https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/). Keep Windows Security turned on.
 
-## What leaves your computer
+**Linux.** Make the AppImage executable (`chmod +x Spotter-linux-x64.AppImage`) and run it.
 
-One picture per question, straight from your browser to the AI you picked, with your own key. There's no server of mine in between, no analytics, and nothing loads from anywhere else. The page's [content security policy](index.html) only allows those five addresses.
+Check the file against SHA256SUMS before you open it. On a Mac, `shasum -a 256 <file>`. On Windows, `certutil -hashfile <file> SHA256`.
 
-- **Cover something private** paints it black in the page, before the picture is made. A test opens the sent picture and checks that it's black.
-- Your key stays in the browser tab. Tick "Remember" to keep it longer, "Forget everything" to wipe it.
-- On Gemini's free tier, Google may use what you send to improve its products. Cover private things, or use a paid key.
-- **Follow along** sends a picture each time your screen settles, so switch it off when you're done.
-- **Speak** uses your browser maker's speech service.
+## The dial
+
+Spotter has three positions. It starts on **Show me**.
+
+- **Show me.** You ask, it rings the next thing to click. You click it, then say Next. It finds the step after that. It never touches your mouse or keyboard.
+- **Ask me.** It does the steps itself, and asks before each one that changes something.
+- **Do it.** It does the steps itself, and still asks before typing, before any button whose name sounds final (Send, Pay, Delete, OK, Yes and their cousins in eight other languages), and before any button it can't read the name of.
+
+That last check goes by the button's name, so it isn't a guarantee. Stay with it while it works. Stop works at any time, and grabbing the mouse pauses it.
+
+## Guides
+
+Any run can be saved as a guide: one HTML file with a ringed picture for each step, to send to a colleague who needs the same thing done. Pictures stay in memory until you save, and starting a new run replaces them.
+
+![A saved guide with one ringed picture per step](docs/guide.png)
+
+## Try it in the browser
+
+The browser version does **Show me** only, and needs nothing installed. Open [ergini.github.io/spotter](https://ergini.github.io/spotter/). It works on Chrome and Edge, on any computer.
+
+## Which AI it works with
+
+You pick it. Bring your own key for Google Gemini, OpenAI, OpenRouter (Claude and most others), Vercel AI Gateway, DeepSeek, TrustedRouter or any OpenAI-compatible API. Use the ChatGPT plan you already pay for, through OpenAI's Codex CLI. Or run a model on your own computer with Ollama.
+
+Keys are encrypted with your system's own key storage, and the interface never gets to see them.
+
+## What is sent where
+
+- **When you type a question**, your question and a picture of your main screen go to the AI you picked, and again after each step so it can see what changed.
+- **When voice is on**, it depends on the AI. The live voice models from Google and OpenAI get your microphone and pictures of your screen for as long as it listens. Settings says which one does what, next to the model.
+- **With Ollama**, none of it leaves your computer.
+- **Nothing comes to me.** Spotter has no server, no account, no telemetry and no analytics.
+
+The only other connections are to your provider's model list and, if you switch on the daily check or press the button, to GitHub to see if there is a newer version. It opens the release page. It never downloads or installs anything by itself.
+
+Every place where the app reaches the network, starts a program or writes a file is listed in [desktop/SECURITY-REVIEW.md](desktop/SECURITY-REVIEW.md).
+
+## How it compares with Skydive
+
+OpenAI launched [Skydive](https://openai.com/index/meet-skydive/) on December 14, 2026. From OpenAI's own pages today:
+
+- Skydive is in the ChatGPT desktop app for Mac only, on macOS 26 or later. Windows is "coming soon".
+- It is for paid ChatGPT plans, and it is not available in the EEA, the UK or Switzerland for Pro users. See [OpenAI's help article on Skydive on your Mac](https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac).
+- It clicks and types for you, after you give it Screen Recording and Accessibility permissions.
+
+Spotter differs in these ways. It is MIT licensed and free. It runs on Mac, Windows and Linux. It works with the AI you choose, including a local model. Its default mode doesn't touch your computer: it rings the next thing and you press it.
 
 ## What it can't do
 
-- It can't click, type or scroll in your apps. That's the point, and a web page couldn't anyway.
-- It can be wrong. The ring is a suggestion, so look before you press anything that sends, pays or deletes.
-- Phones can't share their screen with a web page. The example works there.
+- It sees your main screen only. What isn't on it, it can't see.
+- It can be wrong. A ring is a suggestion. Look before you press anything that sends, pays or deletes.
+- It doesn't know your company's rules, and it's only as good as the model you pick. Small local models miss more often.
+- Wayland on Linux is limited. X11 works best. See [desktop/docs/linux.md](desktop/docs/linux.md).
+- The Mac and Windows files are not signed, so you have to approve them the first time.
 
 ## How far it's tested
 
-Unit tests and a full browser run (share, ask, ring, cover, next, done) go through GitHub Actions on Windows, macOS and Linux, against a stand-in model.
+Spotter is new. Here is what has been run, and what hasn't.
 
-The pointing was tried on December 16, 2026: five real web pages, with the exact picture and prompt the app sends, answered by Claude Opus 5.5. All five rings landed on the right thing. That's a small test, not a benchmark.
+- **Checked automatically, on Ubuntu, Windows and macOS.** Every change starts the real app, asks a question, and checks that the ring lands on the right button, that Next moves on, that the run saves as a guide, and that nothing was clicked or typed for the person. The AI in that check is a stand-in with fixed answers. [See the runs](https://github.com/ergini/spotter/actions).
+- **Not checked yet.** Each AI provider with a real key, long jobs in **Do it**, voice, more than one monitor, and Wayland desktops. If one of them misbehaves for you, [tell me](https://github.com/ergini/spotter/issues) and I'll fix it.
 
-What hasn't been tried yet is a live key with each provider. The Gemini, OpenAI, OpenRouter and Ollama requests are built from their docs. If one of them acts up for you, [open an issue](https://github.com/ergini/spotter/issues) and I'll fix it.
+## Build it yourself
 
-## Run it yourself
-
-No build step. Any static server will do.
+You need Node.js 24 or newer.
 
 ```
-npm install
-npm run serve      # http://127.0.0.1:5180
-npm test
-npm run test:e2e
+cd ui && npm ci --ignore-scripts && npm run build:desktop
+cd ../desktop && npm ci --ignore-scripts && node node_modules/electron/install.js
+npm start
 ```
+
+Tests: `cd desktop && npm run check` and `cd ui && npm test`. The real app is started and driven by `npm run smoke` on each platform in CI. To package, use `npm run pack` for an unpacked build, or `npm run dist` for installers. The guides in [desktop/docs](desktop/docs) explain the commands and the local models.
+
+## Credits
+
+The engine under Spotter is Opensky by Saad Kamal and contributors, MIT. I added the dial, guides and the interface.
+
+Third-party parts and their licences are in [NOTICE.md](NOTICE.md). The Opensky licence is in [desktop/LICENSE-OPENSKY](desktop/LICENSE-OPENSKY).
 
 ## Who made this
 
-I'm Ergin. I build AI into the software companies already use, and Spotter is the small free cousin of that work. The grown-up version knows your screens, your rules and your customers. [Here's what that looks like](https://ergini.com/spotter#work), or just [book a free call](https://cal.com/ergini/free-30-min-scoping-call).
+I'm Ergin. I build AI into companies' own software, and Spotter is the free, small version of that. [If you want that for your team, start with a free call on ergini.com](https://ergini.com).
 
-More about me at [ergini.com](https://ergini.com).
+Security problems: see [SECURITY.md](SECURITY.md). Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-MIT licence.
+MIT licence. See [LICENSE](LICENSE).
