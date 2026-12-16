@@ -12,6 +12,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Every Spotter window carries the dark class, so the app has one look on every
+   computer: pine, with the flare on the one thing to do. The light set below is
+   complete, for anyone who forks this and wants it: take the class off <html>. */
+
 :root {
   --pine-950: #0b1f1a;
   --pine-900: #12302a;

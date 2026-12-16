@@ -4,7 +4,7 @@ import { Input } from "@/ui/input";
 import { SegmentedControl, SegmentedControlItem } from "@/ui/segmented-control";
 import { sky, message, type GuideData, type Mode, type Settings, type StepData } from "../bridge";
 import { t } from "../i18n";
-import { useScheme, useSettings, useUi } from "../hooks";
+import { useSettings, useUi } from "../hooks";
 import { Voice } from "../voice";
 import { SettingsPanel } from "../settings/SettingsPanel";
 import { FirstStart } from "../first/FirstStart";
@@ -19,7 +19,6 @@ type View = "bar" | "settings" | "first";
 const modes: Mode[] = ["show", "ask", "do"];
 
 export function Bar() {
-  useScheme();
   const [settings, setSettings] = useSettings();
   const [view, setView] = useState<View>("bar");
   const [input, setInput] = useState("");

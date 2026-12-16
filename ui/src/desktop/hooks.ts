@@ -2,17 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { onChannel, sky, type Settings } from "./bridge";
 import { setLocale } from "./i18n";
 
-// Follows the system's light or dark setting. The CSS in spotter.css reads .dark.
-export function useScheme(): void {
-  useEffect(() => {
-    const query = matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => document.documentElement.classList.toggle("dark", query.matches);
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
-  }, []);
-}
-
 // Subscribes to one ui event name for the life of the component.
 export function useUi(name: string, handler: (data: any) => void): void {
   const latest = useRef(handler);

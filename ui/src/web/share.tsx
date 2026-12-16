@@ -19,13 +19,6 @@ function copyStyles(win: Window) {
   }
 }
 
-export function paintTheme() {
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.classList.toggle('dark', dark);
-  const win = floatWindow();
-  if (win) win.document.documentElement.classList.toggle('dark', dark);
-}
-
 function floatWindow(): Window | null {
   return getState().floating ? floatRef : null;
 }
@@ -46,7 +39,8 @@ export function openFloating() {
     (win) => {
       copyStyles(win);
       win.document.documentElement.lang = 'en';
-      win.document.documentElement.classList.toggle('dark', matchMedia('(prefers-color-scheme: dark)').matches);
+      win.document.documentElement.classList.add('dark');
+      win.document.documentElement.style.colorScheme = 'dark';
       win.document.title = 'Spotter';
       const host = win.document.createElement('div');
       host.id = 'float-root';

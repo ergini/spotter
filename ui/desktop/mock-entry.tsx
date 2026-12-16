@@ -6,7 +6,7 @@ import { emit } from "../src/desktop/mock";
 import { Bar } from "../src/desktop/bar/Bar";
 import { Review } from "../src/desktop/review/Review";
 import { Overlay } from "../src/desktop/overlay/Overlay";
-import { MockDesktop } from "../src/desktop/mock-desktop";
+import { MockDesktop, ReadmeDesktop } from "../src/desktop/mock-desktop";
 
 const params = new URLSearchParams(location.search);
 const state = params.get("state") ?? "bar-idle";
@@ -60,6 +60,11 @@ const steps: Record<string, Array<() => void | Promise<void>>> = {
     async () => { await wait(80); clickText("Ollama on this computer"); await wait(80); clickText("Check this computer"); await wait(200); clickText("Continue"); await wait(300); },
     async () => { await wait(200); },
   ],
+  "readme-app": [
+    () => emit("ui", "busy", true),
+    () => emit("ui", "step", { index: 1, text: "Open Keller. They're the third one down.", action: "click", state: "waiting" }),
+    () => emit("mark", { action: "ring", x: 211, y: 351, w: 578, h: 93, text: "", step: { index: 1 } }),
+  ],
   "overlay-ring": [
     () => emit("mark", { action: "ring", x: 208, y: 367, w: 83, h: 40, text: "Click Export PDF", step: { index: 2 } }),
   ],
@@ -86,6 +91,17 @@ function Scene() {
       </>
     );
   }
+  if (state === "readme-list" || state === "readme-customer") return null;
+  if (state === "readme-app") {
+    return (
+      <>
+        <Overlay />
+        <div className="absolute" style={{ left: 440, top: 655, width: 560 }}>
+          <Bar />
+        </div>
+      </>
+    );
+  }
   return (
     <div className="absolute" style={{ left: 440, top: 40, width: 560 }}>
       <Bar />
@@ -96,7 +112,7 @@ function Scene() {
 root.replaceChildren();
 createRoot(root).render(
   <div className="relative" style={{ width: 1440, height: 900 }}>
-    <MockDesktop />
+    {state.startsWith("readme") ? <ReadmeDesktop view={state === "readme-customer" ? "customer" : "list"} /> : <MockDesktop />}
     <div className="absolute inset-0 pointer-events-none" />
     <Scene />
   </div>,

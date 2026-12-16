@@ -35,3 +35,51 @@ export function MockDesktop() {
     </div>
   );
 }
+
+// The scene for the picture in the README: one calm window, one thing to click.
+const INVOICES = [
+  ["Berg Möbel", "Paid", "1,240.00"],
+  ["Lindqvist AB", "Due Friday", "860.00"],
+  ["Keller GmbH", "9 days late", "2,115.00"],
+  ["Atelier Roux", "Due Monday", "430.00"],
+  ["Norden Studio", "Paid", "3,900.00"],
+];
+
+export function ReadmeDesktop({ view = "list" }: { view?: "list" | "customer" }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: "radial-gradient(120% 90% at 78% 8%,#2f5a4c 0%,#17382f 46%,#0c211c 100%)" }}>
+      <div className="absolute overflow-hidden rounded-[18px] bg-[#f3f8f5] font-sans text-[#12302a] shadow-[0_40px_90px_rgb(4_14_12/0.5)]" style={{ left: 270, top: 70, width: 900, height: 560 }}>
+        <div className="flex h-12 items-center gap-2 border-b border-[#12302a]/10 px-5">
+          <span className="size-3 rounded-full bg-[#12302a]/15" /><span className="size-3 rounded-full bg-[#12302a]/15" /><span className="size-3 rounded-full bg-[#12302a]/15" />
+          <span className="ms-4 text-[14px] text-[#12302a]/70">Invoices</span>
+        </div>
+        {view === "customer" ? (
+          <div className="px-12 pt-12">
+            <div className="text-[30px] font-medium">Keller GmbH</div>
+            <div className="mt-1 text-[16px] text-[#12302a]/65">Invoice 2041, 9 days late</div>
+            <div className="mt-10 flex border-y border-[#12302a]/10 py-5 text-[17px]">
+              <span>Open amount</span>
+              <span className="ms-auto tabular-nums">2,115.00</span>
+            </div>
+            <div className="mt-10 flex gap-4 text-[16px] font-medium">
+              <span className="rounded-xl bg-[#12302a] px-6 py-3.5 text-[#f3f8f5]">Send reminder</span>
+              <span className="rounded-xl border border-[#12302a]/20 px-6 py-3.5">Mark as paid</span>
+            </div>
+          </div>
+        ) : (
+          <div className="px-8 pt-5">
+            {INVOICES.map(([name, due, sum]) => (
+              <div key={name} className="flex h-[88px] items-center border-b border-[#12302a]/10 px-4">
+                <div>
+                  <div className="text-[18px] font-medium">{name}</div>
+                  <div className="mt-0.5 text-[14px] text-[#12302a]/65">{due}</div>
+                </div>
+                <span className="ms-auto text-[17px] tabular-nums">{sum}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

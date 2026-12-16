@@ -1,13 +1,11 @@
 import { Button } from "@/ui/button";
 import { Mark } from "../icons";
-import { useScheme } from "../hooks";
 
 // The review window. controls/review-preload.js fills the elements with fixed
 // ids (title, action, details, preview, note, shortcut, cancel, allow) and wires
 // Allow and Cancel to the engine. So those ids stay on the real elements, and
 // React renders no text inside them: the preload writes it.
 export function Review() {
-  useScheme();
   return (
     <div className="flex h-full flex-col gap-2.5 rounded-[18px] border border-border bg-card p-4 text-card-foreground">
       <header className="flex items-center gap-2 text-[14px] font-semibold">
