@@ -29,8 +29,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Built on an Intel Mac, because GitHub often has no Apple silicon
+          # machine free. CI starts the same app on Apple silicon.
           - name: mac-arm64
-            os: macos-latest
+            os: macos-15-intel
+            foreign: arm64
             command: npx electron-builder --mac zip dmg --arm64 --publish never
             files: Spotter-mac-arm64.dmg Spotter-mac-arm64.zip
             app: dist/mac-arm64/Spotter.app
@@ -79,6 +82,10 @@ jobs:
       - name: Run the desktop tests
         working-directory: desktop
         run: npm run check
+      - name: Install the dependencies for the other kind of Mac
+        if: matrix.foreign
+        working-directory: desktop
+        run: npm ci --ignore-scripts --os=darwin --cpu=${{ matrix.foreign }}
       - name: Point at the installer compiler itself
         if: runner.os == 'Windows'
         working-directory: desktop
@@ -100,8 +107,17 @@ jobs:
             # must be present and valid before anyone downloads it.
             codesign --verify --deep --strict --verbose=2 "${{ matrix.app }}"
             codesign -dv "${{ matrix.app }}" 2>&1 | grep -q 'Signature=adhoc'
+            # Every native file must be for the Mac this download is for.
+            want=$([ "${{ matrix.name }}" = "mac-arm64" ] && echo arm64 || echo x86_64)
+            find "${{ matrix.app }}" -type f \( -perm -u+x -o -name '*.node' -o -name '*.dylib' \) -print0 |
+              while IFS= read -r -d '' native; do
+                archs=$(lipo -archs "$native" 2>/dev/null) || continue
+                echo "$archs  ${native##*/}"
+                case " $archs " in *" $want "*) ;; *) echo "wrong kind: $native"; exit 1 ;; esac
+              done
           fi
       - name: Open the packaged app
+        if: ${{ !matrix.foreign }}
         working-directory: desktop
         shell: bash
         run: |
