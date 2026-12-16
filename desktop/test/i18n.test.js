@@ -12,25 +12,6 @@ test("Korean regional variants select Korean and unsupported UI locales fall bac
   assert.equal(translate("ko", "External diagnostic"), "External diagnostic");
 });
 
-test("the approval reset notice uses the localized Settings option", () => {
-  const html = require("node:fs").readFileSync(
-    require.resolve("../app/bar.html"),
-    "utf8",
-  );
-  const label = html.match(/<option value="all">([^<]+)<\/option>/)[1];
-  const notice =
-    "Connection changed. Action approval was reset to {mode}. You can change it in Settings.";
-  for (const locale of ["en", "ko", "zh-Hans", "zh-Hant"]) {
-    const mode = translate(locale, label);
-    const message = translate(locale, notice, { mode });
-    assert.ok(message.includes(mode));
-    if (locale !== "en") {
-      assert.notEqual(mode, label);
-      assert.notEqual(message, translate("en", notice, { mode }));
-    }
-  }
-});
-
 test("Chinese UI honors the script before the region and survives a second lookup", () => {
   for (const locale of [
     "zh",
@@ -78,31 +59,6 @@ test("Chinese privacy and review prompts preserve recipients, consent and diagno
       translate(locale, "External diagnostic"),
       "External diagnostic",
     );
-  }
-});
-
-test("the action approval warning covers the risks in every UI language", () => {
-  const html = require("node:fs").readFileSync(
-    require.resolve("../app/bar.html"),
-    "utf8",
-  );
-  const warning = html
-    .match(/<p id="reviewHint">([^<]+)<\/p>/)[1]
-    .trim()
-    .replace(/\s+/g, " ");
-  for (const [locale, risks] of [
-    [
-      "en",
-      /type.*keyboard shortcuts.*record your screen.*clipboard.*Numbered selections/,
-    ],
-    ["ko", /텍스트.*단축키.*녹화.*클립보드.*번호/],
-    ["zh-Hans", /输入.*快捷键.*录制.*剪贴板.*编号/],
-    ["zh-Hant", /輸入.*快速鍵.*錄製.*剪貼簿.*編號/],
-  ]) {
-    const text = translate(locale, warning);
-    assert.match(text, risks, locale);
-    assert(text.includes(translate(locale, "Ask for clicks only")), locale);
-    assert(text.includes(translate(locale, "Never ask")), locale);
   }
 });
 

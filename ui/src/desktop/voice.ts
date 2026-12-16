@@ -1,5 +1,5 @@
 // The microphone, the screen capture and the media requests from the engine.
-// This is bar.js's voice and media code, moved into one class. The arithmetic
+// This is the voice and media code of Opensky's bar.js, moved into one class. The arithmetic
 // is in logic/media.js and is tested there.
 import { sky } from "./bridge";
 import { frameGeometry, parseMediaRequest } from "./logic/media.js";

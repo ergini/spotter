@@ -46,7 +46,7 @@ const jpeg = (buffer) =>
 const png = (buffer) =>
   "data:image/png;base64," + Buffer.from(buffer).toString("base64");
 
-// Same scaling as bar.js media(): longest side at most 1440 px.
+// Same scaling as ui/src/desktop/logic/media.js: longest side at most 1440 px.
 function fit(width, height) {
   const scale = Math.min(1, 1440 / Math.max(width, height));
   return {

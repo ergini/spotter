@@ -41,7 +41,7 @@ export function Bar() {
 
   useEffect(() => voice.onChange(rerender), [voice]);
 
-  // Engine events. Names and meanings match bar.js exactly, plus the new step and guide events.
+  // Engine events. Names and meanings match Opensky's bar.js exactly, plus the new step and guide events.
   const status = (text: string, help = false) => {
     setWhisperHelp(help);
     setListening(text === "Listening…" || text === t("Listening…"));
@@ -102,7 +102,7 @@ export function Bar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [view]);
 
-  // Start-up: first start, login launch, or auto-listen, as bar.js does.
+  // Start-up: first start, login launch, or auto-listen, as Opensky's bar.js does.
   useEffect(() => {
     if (!settings) return;
     if (settings.wayland) return;

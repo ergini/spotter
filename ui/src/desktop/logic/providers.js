@@ -69,7 +69,7 @@ export function usesWhisper(provider, chatWhisper) {
 }
 
 /**
- * Whether voice can work with the current choice. Mirrors setup.js canSpeak.
+ * Whether voice can work with the current choice. Mirrors canSpeak in Opensky's setup.js.
  * @param {{ provider: string, chatWhisper: boolean, localSpeech: boolean,
  *   modelHasAudio: boolean, languageWhisper: boolean | undefined,
  *   modelListed: boolean }} c

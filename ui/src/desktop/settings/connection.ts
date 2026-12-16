@@ -1,5 +1,5 @@
 // Loads what a connection offers (models, voice support) and builds the save
-// payload. This is setup.js's loadProvider and save, without the DOM.
+// payload. This is Opensky's setup.js loadProvider and save, without the DOM.
 import { message, sky, type Settings } from "../bridge";
 import { gatewayProviders, localProviders } from "../logic/providers.js";
 
