@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://openrouter.ai http://localhost:* http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Spotter by Ergin: shows you where to click</title>
+  <meta name="description" content="Share a window, say what you want to do, and follow the ring. Spotter shows you where to click and never clicks for you. Free and open source, by Ergin.">
+  <meta name="author" content="Ergin, ergini.com">
+  <link rel="canonical" href="https://ergini.com/spotter">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="https://ergini.com/spotter">Spotter</a>
+    <nav>
+      <button id="btn-settings-open" class="text" type="button">Model</button>
+      <button id="btn-stop" class="text" type="button" hidden>Stop</button>
+      <a class="text" id="link-code" href="https://github.com/ergini/spotter" target="_blank" rel="noopener">Code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="start" class="start">
+      <h1>Stuck on a screen?<br><span>I'll point at it.</span></h1>
+      <p class="lead">Share the window, say what you want to do, and follow the ring. You do the clicking.</p>
+      <div class="actions">
+        <button id="btn-share" type="button">Share a window</button>
+        <button id="btn-try" class="ghost" type="button">See an example</button>
+      </div>
+      <p id="mobile-note" class="fine" hidden>Phones can't share their screen with a web page. The example works here, and the real thing runs in Chrome or Edge on a computer.</p>
+      <p class="fine" id="start-note">One picture goes to the AI you pick, each time you ask. Nothing goes to me.</p>
+    </section>
+
+    <section id="work" class="work" hidden>
+      <div id="shot" class="shot">
+        <img id="still" alt="The screen you shared" hidden>
+        <p id="empty" class="empty">Your window is shared. Say what you want to do and I'll look.</p>
+        <div id="covers" class="covers"></div>
+        <div id="ring" class="ring" hidden></div>
+        <video id="video" muted playsinline hidden></video>
+      </div>
+
+      <aside class="panel" aria-label="Spotter">
+        <p id="counter" class="fine"></p>
+        <p id="say" class="say" aria-live="polite"></p>
+        <canvas id="zoom" class="zoom" hidden></canvas>
+        <p id="done" class="done" hidden>I'm <a href="https://ergini.com" target="_blank" rel="noopener">Ergin</a>. I build this kind of thing into companies' own software. <a href="https://ergini.com/spotter#work" target="_blank" rel="noopener">See how</a></p>
+        <div class="row">
+          <button id="btn-next" type="button">Next</button>
+          <button id="btn-pip" class="ghost" type="button">Keep on top</button>
+        </div>
+        <form id="ask" class="ask">
+          <input id="ask-text" type="text" aria-label="What do you want to do?" placeholder="What do you want to do?" autocomplete="off">
+          <button id="btn-mic" class="ghost" type="button">Speak</button>
+          <button type="submit">Ask</button>
+        </form>
+        <p id="status" class="status" role="status"></p>
+        <details id="more">
+          <summary>More</summary>
+          <label class="switch"><span>Follow along<small>Looks again by itself once your screen settles</small></span><input id="btn-follow" type="checkbox" role="switch"></label>
+          <label class="switch"><span>Read it out loud</span><input id="btn-mute" type="checkbox" role="switch"></label>
+          <button id="btn-cover" class="text" type="button">Cover something private</button>
+          <p id="speech-note" class="fine" hidden>Speaking uses the browser maker's speech service.</p>
+        </details>
+        <button id="btn-leave" class="text" type="button" hidden>Leave the example</button>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Which AI should look?</h2>
+      <label>Provider
+        <select id="set-provider"></select>
+      </label>
+      <p id="set-note" class="fine"></p>
+      <button id="set-openrouter" class="ghost" type="button" hidden>Connect OpenRouter</button>
+      <label id="set-key-row">Your key
+        <input id="set-key" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <a id="set-key-link" target="_blank" rel="noopener">Get a key</a>
+      <label id="set-base-row" hidden>Address
+        <input id="set-base" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <details>
+        <summary>Model</summary>
+        <input id="set-model" type="text" aria-label="Model" autocomplete="off" spellcheck="false">
+      </details>
+      <label class="check"><input id="set-remember" type="checkbox"> Remember on this computer</label>
+      <p class="fine">The key stays in this browser and goes only to the provider you picked.</p>
+      <div class="row">
+        <button id="set-save" type="button">Save</button>
+        <button id="set-close" class="ghost" type="button">Cancel</button>
+        <button id="set-forget" class="text" type="button">Forget everything</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Spotter is free and open source. Made by <a href="https://ergini.com" target="_blank" rel="noopener">Ergin</a>, who builds AI into companies' own software.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
