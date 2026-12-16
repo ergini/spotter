@@ -3,7 +3,7 @@
   "productName": "Spotter",
   "version": "1.0.0",
   "private": true,
-  "description": "Spotter shows you what to click next, or does it with you. Open source, from Ergini. Built on Opensky (MIT).",
+  "description": "Rings the next thing to click on your screen or does it with you",
   "author": "Ergini (https://ergini.com)",
   "main": "app/main.js",
   "scripts": {
@@ -21,7 +21,7 @@
   "build": {
     "appId": "com.ergini.spotter",
     "productName": "Spotter",
-    "copyright": "Copyright (c) 2026 Ergini",
+    "copyright": "Copyright 2026 Ergini",
     "npmRebuild": false,
     "files": [
       "app/**",
@@ -103,6 +103,9 @@
         "packaging/omarchy/spotter.lua",
         "assets/icon.png"
       ]
+    },
+    "appImage": {
+      "artifactName": "Spotter-linux-x64.${ext}"
     },
     "dmg": {
       "sign": false

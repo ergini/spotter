@@ -107,7 +107,7 @@ Tests: `cd desktop && npm run check` and `cd ui && npm test`. The real app is st
 
 ## Credits
 
-The engine under Spotter is Opensky by Saad Kamal and contributors, MIT. I added the dial, guides and the interface.
+The engine under Spotter is [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and contributors, MIT. I added the dial, guides and the interface.
 
 Third-party parts and their licences are in [NOTICE.md](NOTICE.md). The Opensky licence is in [desktop/LICENSE-OPENSKY](desktop/LICENSE-OPENSKY).
 

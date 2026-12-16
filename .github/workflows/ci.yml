@@ -93,3 +93,15 @@ jobs:
           else
             node scripts/open-packaged.js
           fi
+      - name: Build the file people download
+        if: runner.os != 'macOS'
+        working-directory: desktop
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            npx electron-builder --linux AppImage --x64 --publish never
+            test -s dist/Spotter-linux-x64.AppImage
+          else
+            npx electron-builder --win nsis --x64 --publish never
+            test -s dist/Spotter-win-x64-setup.exe
+          fi
